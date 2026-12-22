@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<!-- ============================================================
+     EDIT HERE: names, family, photos, music, date, venue, functions.
+     Photos and music: keep the files next to this page and type their
+     names between the quotes, e.g. "bride.jpg" or "music.mp3".
+     Names are case-sensitive once the page is online.
+     Change only the text inside quotes and keep the commas.
+     ============================================================ -->
+<script>
+const CONFIG = {
+  groom: { name: "Aarav Sharma", photo: "", father: "Shri Rajesh Sharma", mother: "Smt. Sunita Sharma",
+           grandfather: "Shri Mohanlal Sharma", grandmother: "Smt. Kamla Devi Sharma" },
+  bride: { name: "Ananya Verma", photo: "", father: "Shri Vikram Verma", mother: "Smt. Neha Verma",
+           grandfather: "Shri Harish Verma", grandmother: "Smt. Shanti Devi Verma" },
+  monogram: "A ♥ A",
+  wedding: "2027-02-21T19:30:00+05:30",   // drives countdown and scratch card
+  footer: "With love and blessings, we look forward to seeing you.",
+  siteUrl: "",     // your hosted link, used for WhatsApp sharing
+  music: "Love Music 1.mp3",       // e.g. "music.mp3"; blank plays a soft built-in melody
+  featuredPhoto: "",
+  gallery: ["", "", "", "", "", ""],      // e.g. "photos/1.jpg" (blank = placeholder)
+  venue: {
+    name: "Sayaji Hotel",
+    address: "H-1, Scheme No. 54, Vijay Nagar, Indore, Madhya Pradesh 452010",
+    photo: "",
+    mapsQuery: "Sayaji Hotel, Vijay Nagar, Indore"
+  },
+  // Add, remove or reorder events freely. date is YYYY-MM-DD; the weekday is worked out for you.
+  events: [
+    { name: "Engagement Ceremony", date: "2027-02-18", time: "11:00 AM", icon: "💍", text: "Rings and promises." },
+    { name: "Haldi Ceremony", date: "2027-02-19", time: "10:00 AM", icon: "🌼", text: "A golden morning of turmeric and laughter. Wear yellow." },
+    { name: "Mehndi Ceremony", date: "2027-02-19", time: "4:00 PM", icon: "🌿", text: "Henna, folk songs and sweets." },
+    { name: "Sangeet Ceremony", date: "2027-02-19", time: "7:30 PM", icon: "💃", text: "Both families take the dance floor." },
+    { name: "Ganesh Sthapana", date: "2027-02-20", time: "9:00 AM", icon: "🐘", text: "Seeking Lord Ganesha’s blessings." },
+    { name: "Mandap Ceremony", date: "2027-02-20", time: "11:30 AM", icon: "🛕", text: "The sacred canopy is raised." },
+    { name: "Baraat", date: "2027-02-21", time: "5:00 PM", icon: "🐎", text: "The groom arrives with dhol and dancing." },
+    { name: "Wedding Ceremony", date: "2027-02-21", time: "7:30 PM", icon: "🔥", text: "Varmala and the seven pheras." },
+    { name: "Reception", date: "2027-02-21", time: "9:00 PM", icon: "🥂", text: "Dinner and blessings for the couple." },
+    { name: "Vidaai", date: "2027-02-22", time: "8:00 AM", icon: "🌸", text: "A tender farewell." }
+    // Each event may also have venue: "..." (otherwise the main venue is shown)
+  ]
+};
+</script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Wedding Invitation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@300;400;600&family=Rozha+One&display=swap" rel="stylesheet">
+  <style>
+/* ===== Design settings ===== */
+:root {
+  --ivory: #fffaf0; --pink: #fbd3df; --peach: #ffd9bd; --lavender: #e3d6f7;
+  --yellow: #ffe69a; --mint: #cdeedd; --gold: #b58a2e; --rani: #a8205a; --ink: #43213a;
+  --head: 'Rozha One', Georgia, serif;
+  --body: 'Mukta', system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+body { font: 300 1.05rem/1.6 var(--body); color: var(--ink); background: var(--ivory); overflow-x: hidden; }
+body.locked { overflow: hidden; }
+img { display: block; max-width: 100%; }
+h1, h2, h3, .mono { font-family: var(--head); font-weight: 400; line-height: 1.25; }
+h1 { font-size: clamp(2.6rem, 10vw, 5.5rem); color: var(--rani); }
+h2 { font-size: clamp(1.7rem, 5vw, 2.6rem); color: var(--rani); margin-bottom: 1.8rem; }
+h2::after { content: "❀ ✿ ❀"; display: block; font-size: 1.1rem; color: var(--gold); letter-spacing: .5em; }
+h3 { font-size: 1.5rem; color: var(--rani); }
+.mono { color: var(--gold); }
+.big { font-size: 3.5rem; }
+
+/* ===== Buttons ===== */
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.btn { display: inline-block; min-height: 48px; padding: .65rem 1.6rem; border: 2px solid var(--yellow); border-radius: 40px; background: var(--rani); color: #fff; text-decoration: none; font-weight: 600; }
+.link { background: none; border: 0; text-decoration: underline; min-height: 44px; margin-top: .6rem; }
+.pulse { animation: pulse 1.6s infinite; }
+@keyframes pulse { 50% { transform: scale(1.06); box-shadow: 0 0 0 10px #a8205a22; } }
+
+/* ===== Marigold toran (hanging garland) ===== */
+.toran { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; overflow: hidden; height: 110px; pointer-events: none; }
+.toran i { width: 22px; flex: none; height: var(--h); transform-origin: top; animation: sway 4s ease-in-out infinite alternate;
+  background: radial-gradient(circle, #ffd23f 25%, #f28c18 60%, transparent 70%) top / 22px 20px repeat-y; }
+.toran i::after { content: "🍃"; position: absolute; bottom: -18px; font-style: normal; font-size: 16px; }
+@keyframes sway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+
+/* ===== Cover and envelope ===== */
+#cover { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2rem; padding: 1rem; text-align: center;
+  background: radial-gradient(circle at 0 100%, var(--mint), transparent 45%), radial-gradient(circle at 100% 80%, var(--lavender), transparent 50%), linear-gradient(var(--peach), var(--pink));
+  transition: opacity .8s, visibility .8s; }
+#cover.gone { opacity: 0; visibility: hidden; }
+.invite-line { font: 1.6rem var(--head); color: var(--rani); margin-top: 3rem; }
+.envelope { position: relative; width: min(86vw, 360px); height: 230px; perspective: 800px; margin-top: 1rem; }
+.pocket, .flap, .card, .seal { position: absolute; }
+.pocket { inset: 0; z-index: 3; background: linear-gradient(145deg, #c93672, var(--rani)); clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%); }
+.flap { inset: 0 0 auto; height: 57%; z-index: 4; background: #bd2b69; clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top; transition: transform .7s, z-index 0s .35s; }
+.card { inset: 12px 14px; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--ivory); border: 4px double var(--gold); transition: transform 1s .7s; }
+.card .mono { font-size: 2.6rem; }
+.seal { z-index: 5; top: 42%; left: calc(50% - 34px); width: 68px; height: 68px; display: grid; place-items: center; border-radius: 50%; background: var(--yellow); border: 3px solid var(--gold); color: var(--ink); transition: opacity .3s; }
+.open .flap { transform: rotateX(180deg); z-index: 1; }
+.open .card { transform: translateY(-120px); }
+.open .seal { opacity: 0; }
+
+/* ===== Navigation ===== */
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; padding: .4rem 1rem; padding-top: calc(.4rem + env(safe-area-inset-top, 0px)); background: #fffaf0ee; border-bottom: 2px solid var(--yellow); }
+nav a { color: var(--ink); text-decoration: none; }
+nav .brand { font-size: 1.5rem; color: var(--gold); }
+nav ul { list-style: none; display: flex; gap: 1.5rem; }
+#menuBtn { display: none; background: none; border: 0; font-size: 1.6rem; width: 46px; height: 46px; }
+
+/* ===== Sections ===== */
+header { position: relative; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 8rem 1rem 3rem;
+  background: radial-gradient(circle at 10% 75%, var(--pink), transparent 35%), radial-gradient(circle at 90% 30%, var(--lavender), transparent 40%), radial-gradient(circle at 70% 100%, var(--yellow), transparent 40%); }
+header .toran { top: 52px; }
+section { position: relative; text-align: center; padding: 4.5rem 1rem; }
+section:nth-of-type(odd) { background: linear-gradient(160deg, #fff0f4, #fff3e8); }
+section:nth-of-type(even) { background: linear-gradient(200deg, #f3eefc, #eaf8f1); }
+section::before, section::after { content: "🌸"; position: absolute; font-size: 2.6rem; opacity: .6; pointer-events: none; }
+section::before { top: 8px; left: 8px; }
+section::after { bottom: 8px; right: 8px; content: "🌼"; }
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity .8s, transform .8s; }
+.reveal.show { opacity: 1; transform: none; }
+
+#countdown { display: flex; gap: .6rem; margin-top: 2rem; flex-wrap: wrap; justify-content: center; }
+#countdown div { width: 76px; padding: .8rem 0 .4rem; background: #fff; border: 2px solid var(--gold); border-radius: 40px 40px 8px 8px; }
+#countdown b { display: block; font: 1.8rem var(--head); color: var(--rani); }
+
+/* ===== Couple ===== */
+#people { display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.5rem; align-items: center; max-width: 900px; margin: auto; }
+.arch { border-radius: 999px 999px 12px 12px; border: 6px solid #fff; outline: 3px solid var(--gold); object-fit: cover; aspect-ratio: 3/4; width: min(100%, 280px); margin: 0 auto 1rem; }
+.person p { margin-top: .4rem; }
+.amp { font: 4rem var(--head); color: var(--gold); }
+
+/* ===== Gallery ===== */
+.tabs button { background: #fff; border: 1px solid var(--gold); padding: .4rem 1rem; min-height: 44px; border-radius: 30px; margin: 0 .2rem 1.2rem; }
+.tabs .on { background: var(--yellow); font-weight: 600; }
+#photos { display: grid; gap: .8rem; max-width: 900px; margin: auto; }
+#photos button { border: 5px solid #fff; outline: 1px solid var(--gold); background: none; overflow: hidden; cursor: zoom-in; }
+#photos img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+#photos button:hover img { transform: scale(1.08); }
+.mosaic, .grid { grid-template-columns: repeat(3, 1fr); grid-auto-rows: clamp(100px, 24vw, 220px); }
+.mosaic button:first-child { grid-area: span 2 / span 3; }
+.strip { grid-auto-flow: column; grid-auto-columns: min(75%, 320px); grid-auto-rows: 380px; overflow-x: auto; scroll-snap-type: x mandatory; }
+.strip button { scroll-snap-align: center; }
+dialog { margin: auto; border: 0; background: transparent; width: 100%; max-width: 900px; padding: 1rem; }
+dialog::backdrop { background: #2a0f23ee; }
+dialog img { margin: auto; max-height: 75vh; animation: fade .5s; }
+@keyframes fade { from { opacity: 0; transform: scale(.95); } }
+dialog button { position: fixed; top: 50%; left: 10px; width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--ivory); font-size: 1.5rem; }
+dialog button[data-step="1"] { left: auto; right: 10px; }
+dialog .close { top: 10px; left: auto; right: 10px; }
+
+/* ===== Events ===== */
+#eventList { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 1.5rem; max-width: 1000px; margin: auto; }
+.event { padding: 2rem 1.2rem 1.5rem; border: 2px solid var(--gold); border-radius: 130px 130px 14px 14px; background: var(--tint); transition: transform .3s; }
+.event:hover { transform: translateY(-6px); }
+.event .icon { font-size: 3rem; }
+.event .when { font-weight: 600; margin: .4rem 0; }
+
+/* ===== Scratch card ===== */
+.scratch { position: relative; width: min(100%, 420px); height: 240px; margin: auto; border: 6px double var(--gold); border-radius: 16px; overflow: hidden; background: var(--yellow); }
+.secret { height: 100%; display: flex; flex-direction: column; justify-content: center; }
+.secret strong { font: 2.1rem var(--head); color: var(--rani); }
+.scratch canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; transition: opacity .8s; }
+.scratch.done canvas { opacity: 0; pointer-events: none; }
+.scratch.done .secret { animation: pop .9s; }
+@keyframes pop { 50% { transform: scale(1.15); } }
+
+/* ===== Venue and footer ===== */
+.venue { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; max-width: 800px; margin: 0 auto 2rem; }
+.venue .btn { margin-top: 1rem; }
+iframe { width: 100%; max-width: 900px; height: 340px; border: 4px solid var(--gold); border-radius: 16px; }
+footer { text-align: center; padding: 3rem 1rem 8rem; background: var(--rani); color: #fff; }
+footer .mono { color: var(--yellow); }
+footer p { margin-bottom: 1.2rem; }
+
+.float { position: fixed; z-index: 30; bottom: 0; margin-bottom: calc(14px + env(safe-area-inset-bottom, 0px)); min-height: 48px; min-width: 48px; padding: 0 1rem; border-radius: 30px; border: 2px solid var(--gold); background: var(--ivory); }
+#musicBtn { left: 14px; }
+#topBtn { right: 14px; display: none; }
+#topBtn.show { display: block; }
+
+#petals { position: fixed; inset: 0; z-index: 60; pointer-events: none; overflow: hidden; }
+#petals i { position: absolute; top: -30px; width: 14px; height: 18px; border-radius: 80% 0 80% 0; opacity: .8; animation: fall linear infinite; }
+@keyframes fall { to { transform: translate(80px, 110vh) rotate(540deg); } }
+
+/* ===== Mobile ===== */
+@media (max-width: 700px) {
+  #menuBtn { display: block; }
+  nav ul { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--ivory); text-align: center; }
+  nav ul.open { display: flex; }
+  nav li a { display: block; padding: .8rem; }
+  #people, .venue { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  #petals { display: none; }
+}
+</style>
+</head>
+<body class="locked">
+  <div id="petals" aria-hidden="true"></div>
+
+  <!-- Opening envelope -->
+  <div id="cover">
+    <div class="toran" aria-hidden="true"></div>
+    <p class="invite-line">You Are Cordially Invited</p>
+    <div class="envelope">
+      <div class="card"><span class="mono"></span><span class="names"></span></div>
+      <div class="pocket"></div>
+      <div class="flap"></div>
+      <div class="seal mono"></div>
+    </div>
+    <button id="openBtn" class="btn pulse">Tap to Open Invitation</button>
+  </div>
+
+  <nav>
+    <a href="#home" class="brand mono"></a>
+    <button id="menuBtn" aria-label="Menu" aria-expanded="false">☰</button>
+    <ul>
+      <li><a href="#couple">Couple</a></li><li><a href="#gallery">Gallery</a></li>
+      <li><a href="#events">Functions</a></li><li><a href="#date">Date</a></li><li><a href="#venue">Venue</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <header id="home">
+      <div class="toran" aria-hidden="true"></div>
+      <p>॥ श्री गणेशाय नमः ॥</p>
+      <h1 class="names"></h1>
+      <p>invite you to celebrate their wedding</p>
+      <div id="countdown" aria-label="Countdown to the wedding"></div>
+    </header>
+
+    <section id="couple" class="reveal">
+      <h2>The Bride and Groom</h2>
+      <div id="people"></div>
+    </section>
+
+    <section id="gallery" class="reveal">
+      <h2>Our Moments</h2>
+      <div class="tabs">
+        <button data-layout="mosaic" class="on">Mosaic</button><button data-layout="grid">Grid</button><button data-layout="strip">Filmstrip</button>
+      </div>
+      <div id="photos" class="mosaic"></div>
+    </section>
+
+    <section id="events" class="reveal">
+      <h2>Wedding Functions</h2>
+      <div id="eventList"></div>
+    </section>
+
+    <section id="date" class="reveal">
+      <h2>Scratch Here to Reveal Our Wedding Date</h2>
+      <div class="scratch">
+        <div class="secret"><span>Save the date</span><strong id="bigDate"></strong><span id="bigDay"></span></div>
+        <canvas id="scratch" aria-label="Scratch card"></canvas>
+      </div>
+      <button id="revealBtn" class="link">Reveal without scratching</button>
+    </section>
+
+    <section id="venue" class="reveal">
+      <h2>The Venue</h2>
+      <div class="venue">
+        <img id="venueImg" class="arch" alt="Wedding venue">
+        <div>
+          <h3 id="venueName"></h3>
+          <p id="venueAddress"></p>
+          <a id="directions" class="btn" target="_blank" rel="noopener">Get Directions</a>
+        </div>
+      </div>
+      <iframe id="map" title="Venue map" loading="lazy"></iframe>
+    </section>
+  </main>
+
+  <footer>
+    <div class="mono big"></div>
+    <p id="footerMsg"></p>
+    <button id="shareBtn" class="btn">Share on WhatsApp</button>
+  </footer>
+
+  <button id="musicBtn" class="float" aria-pressed="false">♪ Music off</button>
+  <button id="topBtn" class="float" aria-label="Back to top">↑</button>
+
+  <dialog id="lightbox">
+    <img alt="">
+    <button data-step="-1" aria-label="Previous photo">‹</button>
+    <button data-step="1" aria-label="Next photo">›</button>
+    <button class="close" aria-label="Close">✕</button>
+  </dialog>
+
+  <script>
+
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fmt = (d, o) => new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", ...o }).format(d);
+const firstName = p => p.name.split(" ")[0];
+const pastels = ["#fbd3df", "#ffd9bd", "#e3d6f7", "#ffe69a", "#cdeedd"];
+
+/* Floral placeholder used whenever a photo path is blank */
+function placeholder(label, i = 0) {
+  const flowers = [[60, 70], [340, 90], [50, 440], [350, 420]]
+    .map(([x, y]) => `<text x="${x}" y="${y}" font-size="60" text-anchor="middle">🌸</text>`).join("");
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500"><rect width="400" height="500" fill="${pastels[i % 5]}"/>${flowers}<text x="200" y="260" font-size="34" font-family="Georgia" fill="#a8205a" text-anchor="middle">${label}</text></svg>`;
+  return "data:image/svg+xml," + encodeURIComponent(svg);
+}
+
+/* ---------- Fill the page from CONFIG ---------- */
+const couple = `${firstName(CONFIG.groom)} & ${firstName(CONFIG.bride)}`;
+const weddingDate = new Date(CONFIG.wedding);
+document.title = `${couple} | Wedding Invitation`;
+$$(".mono").forEach(el => el.textContent = CONFIG.monogram);
+$$(".names").forEach(el => el.textContent = couple);
+
+const person = (p, role, i) => `<div class="person">
+  <img class="arch" src="${p.photo || placeholder(role, i)}" alt="${p.name}">
+  <h3>${p.name}</h3>
+  <p>${role === "Groom" ? "Son" : "Daughter"} of<br><b>${p.father}</b> and <b>${p.mother}</b></p>
+  <p>Grand${role === "Groom" ? "son" : "daughter"} of<br>${p.grandfather} and ${p.grandmother}</p></div>`;
+$("#people").innerHTML = person(CONFIG.groom, "Groom", 4) + '<div class="amp">&amp;</div>' + person(CONFIG.bride, "Bride", 0);
+
+const photos = [CONFIG.featuredPhoto, ...CONFIG.gallery].map((src, i) => src || placeholder(i ? "Photo " + i : "Our photo", i));
+$("#photos").innerHTML = photos.map((src, i) => `<button data-i="${i}" aria-label="Enlarge photo ${i + 1}"><img src="${src}" alt="Couple photo ${i + 1}"></button>`).join("");
+
+$("#eventList").innerHTML = CONFIG.events.map((e, i) => {
+  const d = new Date(e.date + "T12:00:00+05:30");
+  return `<article class="event" style="--tint:${pastels[i % 5]}">
+    <div class="icon" aria-hidden="true">${e.icon}</div><h3>${e.name}</h3>
+    <p class="when">${fmt(d, { weekday: "long" })}, ${fmt(d, { day: "numeric", month: "long", year: "numeric" })}<br>${e.time}</p>
+    <p>📍 ${e.venue || CONFIG.venue.name}</p><p>${e.text}</p></article>`;
+}).join("");
+
+$("#bigDate").textContent = fmt(weddingDate, { day: "numeric", month: "long", year: "numeric" });
+$("#bigDay").textContent = fmt(weddingDate, { weekday: "long" });
+
+const q = encodeURIComponent(CONFIG.venue.mapsQuery);
+$("#venueName").textContent = CONFIG.venue.name;
+$("#venueAddress").textContent = CONFIG.venue.address;
+$("#venueImg").src = CONFIG.venue.photo || placeholder("Venue", 2);
+$("#map").src = `https://maps.google.com/maps?q=${q}&output=embed`;
+$("#directions").href = `https://www.google.com/maps/dir/?api=1&destination=${q}`;
+$("#footerMsg").textContent = CONFIG.footer;
+
+/* ---------- Garlands and petals ---------- */
+$$(".toran").forEach(t => {
+  const n = Math.min(18, Math.floor(innerWidth / 40));
+  t.innerHTML = Array.from({ length: n }, (_, i) => `<i style="--h:${[80, 50, 35, 60][i % 4]}px;animation-delay:-${i % 5}s"></i>`).join("");
+});
+for (let i = 0; i < (innerWidth < 700 ? 14 : 28); i++) {
+  const p = document.createElement("i");
+  p.style.cssText = `left:${Math.random() * 100}%;background:${["#f48fb1", "#ffb74d", "#ce93d8", "#ffd54f"][i % 4]};animation-duration:${8 + Math.random() * 8}s;animation-delay:-${Math.random() * 16}s`;
+  $("#petals").append(p);
+}
+
+/* ---------- Music: your file, or a gentle pentatonic melody ---------- */
+let audio, ctx, timer, playing = false, note = 0;
+function pluck() {
+  const osc = ctx.createOscillator(), gain = ctx.createGain(), t = ctx.currentTime;
+  osc.type = "triangle";
+  osc.frequency.value = [262, 294, 330, 392, 440, 392, 330, 294, 330, 523, 440, 392][note++ % 12];
+  gain.gain.setValueAtTime(0.08, t);
+  gain.gain.exponentialRampToValueAtTime(0.001, t + 1.2);
+  osc.connect(gain).connect(ctx.destination);
+  osc.start(t);
+  osc.stop(t + 1.2);
+}
+function setMusic(on) {
+  playing = on;
+  $("#musicBtn").textContent = on ? "♪ Music on" : "♪ Music off";
+  $("#musicBtn").setAttribute("aria-pressed", on);
+  clearInterval(timer);
+  if (CONFIG.music) {
+    audio = audio || Object.assign(new Audio(CONFIG.music), { loop: true });
+    on ? audio.play().catch(() => setMusic(false)) : audio.pause();
+  } else if (on) {
+    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+    ctx.resume();
+    timer = setInterval(pluck, 550);
+  }
+}
+$("#musicBtn").onclick = () => setMusic(!playing);
+
+/* ---------- Open the envelope ---------- */
+$("#openBtn").onclick = () => {
+  $("#openBtn").disabled = true;
+  $("#cover").classList.add("open");
+  setMusic(true);                       // allowed because the guest tapped
+  setTimeout(() => {
+    $("#cover").classList.add("gone");
+    document.body.classList.remove("locked");
+  }, reduceMotion ? 0 : 1900);
+};
+
+/* ---------- Navigation and scrolling ---------- */
+const menu = $("nav ul");
+$("#menuBtn").onclick = () => $("#menuBtn").setAttribute("aria-expanded", menu.classList.toggle("open"));
+menu.onclick = () => { menu.classList.remove("open"); $("#menuBtn").setAttribute("aria-expanded", false); };
+addEventListener("scroll", () => $("#topBtn").classList.toggle("show", scrollY > 500), { passive: true });
+$("#topBtn").onclick = () => scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+
+const observer = new IntersectionObserver(entries => entries.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add("show"); observer.unobserve(e.target); }
+}), { threshold: 0.05 });
+$$(".reveal").forEach(s => observer.observe(s));
+
+/* ---------- Countdown ---------- */
+function tick() {
+  const s = Math.floor((weddingDate - Date.now()) / 1000);
+  if (s <= 0) { $("#countdown").textContent = "The celebration has begun! 🎉"; return; }
+  const parts = { Days: Math.floor(s / 86400), Hours: Math.floor(s / 3600) % 24, Mins: Math.floor(s / 60) % 60, Secs: s % 60 };
+  $("#countdown").innerHTML = Object.entries(parts).map(([k, v]) => `<div><b>${v}</b>${k}</div>`).join("");
+}
+tick();
+setInterval(tick, 1000);
+
+/* ---------- Gallery layouts and lightbox ---------- */
+$(".tabs").onclick = e => {
+  const layout = e.target.dataset.layout;
+  if (!layout) return;
+  $("#photos").className = layout;
+  $$(".tabs button").forEach(b => b.classList.toggle("on", b === e.target));
+};
+const box = $("#lightbox");
+let current = 0;
+function showPhoto(i) {
+  current = (i + photos.length) % photos.length;
+  const img = box.querySelector("img");
+  img.src = photos[current];
+  img.alt = "Couple photo " + (current + 1);
+}
+$("#photos").onclick = e => {
+  const b = e.target.closest("button");
+  if (b) { showPhoto(+b.dataset.i); box.showModal(); }
+};
+box.onclick = e => {
+  if (e.target.dataset.step) showPhoto(current + +e.target.dataset.step);
+  else if (e.target === box || e.target.className === "close") box.close();
+};
+box.onkeydown = e => {
+  if (e.key === "ArrowLeft") showPhoto(current - 1);
+  if (e.key === "ArrowRight") showPhoto(current + 1);
+};
+
+/* ---------- Scratch card ---------- */
+const canvas = $("#scratch"), pen = canvas.getContext("2d");
+let last = null, done = false, paintedWidth = 0;
+
+function paintFoil() {
+  if (done || canvas.clientWidth === paintedWidth) return;
+  const w = canvas.width = paintedWidth = canvas.clientWidth, h = canvas.height = canvas.clientHeight;
+  const g = pen.createLinearGradient(0, 0, w, h);
+  g.addColorStop(0, "#d9b45a"); g.addColorStop(0.5, "#f7e3a1"); g.addColorStop(1, "#c9973b");
+  pen.globalCompositeOperation = "source-over";
+  pen.fillStyle = g;
+  pen.fillRect(0, 0, w, h);
+  pen.textAlign = "center";
+  pen.font = "32px serif";
+  pen.fillText("🌸 🌿 🪔 🌿 🌸", w / 2, 50);
+  pen.fillText("🌼 💐 🌼", w / 2, h - 30);
+  pen.fillStyle = "#43213a";
+  pen.font = "20px Georgia";
+  pen.fillText("Scratch Here to Reveal", w / 2, h / 2 - 8);
+  pen.fillText("Our Wedding Date", w / 2, h / 2 + 22);
+}
+function reveal() {
+  done = true;
+  $(".scratch").classList.add("done");
+  $("#revealBtn").hidden = true;
+}
+function scratch(e) {
+  const r = canvas.getBoundingClientRect();
+  const x = (e.clientX - r.left) * canvas.width / r.width, y = (e.clientY - r.top) * canvas.height / r.height;
+  pen.globalCompositeOperation = "destination-out";
+  pen.lineWidth = 44;
+  pen.lineCap = "round";
+  pen.beginPath();
+  pen.moveTo(...(last || [x, y]));
+  pen.lineTo(x + 0.1, y);
+  pen.stroke();
+  last = [x, y];
+}
+function checkProgress() {
+  if (!last || done) return;
+  last = null;
+  const data = pen.getImageData(0, 0, canvas.width, canvas.height).data;
+  let clear = 0;
+  for (let i = 3; i < data.length; i += 64) if (data[i] === 0) clear++;
+  if (clear / (data.length / 64) > 0.45) reveal();   // 45% scratched
+}
+canvas.onpointerdown = e => { canvas.setPointerCapture(e.pointerId); last = null; scratch(e); };
+canvas.onpointermove = e => { if (last) scratch(e); };
+canvas.onpointerup = canvas.onpointercancel = checkProgress;
+$("#revealBtn").onclick = reveal;
+addEventListener("resize", paintFoil);
+paintFoil();
+
+/* ---------- WhatsApp sharing ---------- */
+$("#shareBtn").onclick = () => {
+  const link = CONFIG.siteUrl || (location.protocol.startsWith("http") ? location.href.split("#")[0] : "");
+  const text = `You are cordially invited to the wedding of ${couple} on ${$("#bigDate").textContent}. ${link}`;
+  open("https://wa.me/?text=" + encodeURIComponent(text.trim()), "_blank", "noopener");
+};
+</script>
+</body>
+</html>
